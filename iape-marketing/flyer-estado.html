@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>IAPE Flyer Estado</title>
+<style>
+  :root{
+    --bg1:#06131f; --bg2:#0b2a2a; --green:#25d366; --green2:#1fb85a;
+    --text:#f4f7f6; --muted:#a9bcb8; --card:#0f2230; --bubble-in:#1d2c38; --bubble-out:#005c4b;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html,body{width:1080px;height:1920px}
+  body{
+    font-family:"Inter",sans-serif;color:var(--text);
+    background:
+      radial-gradient(900px 700px at 90% 8%, rgba(37,211,102,.22), transparent 60%),
+      radial-gradient(800px 800px at 0% 100%, rgba(37,211,102,.14), transparent 60%),
+      linear-gradient(170deg,var(--bg1) 0%,var(--bg2) 100%);
+    padding:100px 80px 110px;display:flex;flex-direction:column;overflow:hidden;
+  }
+  .brand{display:flex;align-items:center;gap:22px}
+  .logo{width:84px;height:84px;border-radius:24px;background:linear-gradient(135deg,var(--green),#0e8f6e);
+    display:grid;place-items:center;font-weight:900;font-size:40px;color:#04251a;letter-spacing:-1px}
+  .brand-name{font-family:"Inter Display","Inter";font-weight:800;font-size:44px;letter-spacing:1px}
+  .brand-name span{color:var(--green)}
+  .brand-sub{font-size:24px;color:var(--muted);font-weight:500;margin-top:2px}
+
+  h1{font-family:"Inter Display","Inter";font-weight:900;font-size:90px;line-height:1.02;letter-spacing:-2.5px;margin-top:70px}
+  h1 em{font-style:normal;color:var(--green)}
+  .lead{font-size:36px;line-height:1.35;color:#d6e2df;margin-top:30px;font-weight:500}
+  .lead b{color:var(--text);font-weight:800}
+
+  /* chat mock */
+  .phone{margin-top:52px;background:#0b141a;border:2px solid rgba(255,255,255,.08);border-radius:40px;padding:24px 28px 18px;
+    box-shadow:0 30px 80px rgba(0,0,0,.45)}
+  .phone-top{display:flex;align-items:center;gap:18px;padding-bottom:18px;border-bottom:1px solid rgba(255,255,255,.08);margin-bottom:20px}
+  .avatar{width:58px;height:58px;border-radius:50%;background:linear-gradient(135deg,var(--green),#0e8f6e);display:grid;place-items:center;font-weight:900;color:#04251a;font-size:22px}
+  .who{font-weight:700;font-size:28px}
+  .status{font-size:21px;color:var(--green);font-weight:600}
+  .msg{max-width:82%;width:fit-content;padding:14px 22px 12px;border-radius:24px;font-size:29px;line-height:1.3;margin-bottom:14px;position:relative}
+  .in{background:var(--bubble-in);border-top-left-radius:6px}
+  .out{background:var(--bubble-out);margin-left:auto;border-top-right-radius:6px}
+  .time{float:right;font-size:18px;color:rgba(255,255,255,.55);margin:12px 0 0 16px}.msg::after{content:'';display:block;clear:both}
+  .tag{display:inline-block;background:rgba(37,211,102,.16);color:var(--green);font-weight:700;font-size:20px;padding:6px 14px;border-radius:999px;margin-top:10px}
+
+  ul{list-style:none;margin-top:52px;display:grid;grid-template-columns:1fr 1fr;gap:20px 26px}
+  li{display:flex;gap:18px;align-items:flex-start;font-size:29px;font-weight:600;line-height:1.2}
+  .chk{flex:0 0 42px;height:42px;border-radius:14px;background:var(--green);display:grid;place-items:center}
+  .chk svg{width:26px;height:26px}
+
+  .channels{margin-top:44px;display:flex;gap:16px;justify-content:center}
+  .chip{border:2px solid rgba(255,255,255,.18);border-radius:999px;padding:12px 28px;font-size:26px;font-weight:700;color:#d6e2df}
+
+  .cta{margin-top:auto;background:var(--green);color:#04251a;border-radius:34px;padding:32px 40px;text-align:center}
+  .cta-big{font-family:"Inter Display","Inter";font-weight:900;font-size:44px;letter-spacing:-1px;line-height:1.1}
+  .cta-small{font-size:28px;font-weight:600;margin-top:12px}
+  .kw{background:#04251a;color:var(--green);padding:2px 16px;border-radius:12px}
+</style>
+</head>
+<body>
+  <div class="brand">
+    <div class="logo">IA</div>
+    <div>
+      <div class="brand-name">IAPE <span>OFICIAL</span></div>
+      <div class="brand-sub">Inteligencia Artificial para tu negocio</div>
+    </div>
+  </div>
+
+  <h1>¿Cuántos clientes te escribieron hoy y <em>nadie les respondió?</em></h1>
+  <p class="lead">Cada mensaje sin respuesta es una venta que se va a la competencia. <b>Tu Agente de IA atiende por ti, 24/7.</b></p>
+
+  <div class="phone">
+    <div class="phone-top">
+      <div class="avatar">IA</div>
+      <div><div class="who">Tu negocio</div><div class="status">en línea · siempre</div></div>
+    </div>
+    <div class="msg in">Hola, ¿tienen cita para mañana?<span class="time">11:48 p. m.</span></div>
+    <div class="msg out">¡Hola! Tengo libre 10:00 a. m. o 4:30 p. m. ¿Cuál prefieres?<span class="time">11:48 p. m.</span></div>
+    <div class="msg in">10 am 👍<span class="time">11:49 p. m.</span></div>
+    <div class="msg out">¡Listo! Tu cita quedó agendada ✅<br><span class="tag">Cita agendada · Recordatorio programado</span><span class="time">11:49 p. m.</span></div>
+  </div>
+
+  <ul>
+    <li><span class="chk"><svg viewBox="0 0 24 24" fill="none" stroke="#04251a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span>Responde al instante</li>
+    <li><span class="chk"><svg viewBox="0 0 24 24" fill="none" stroke="#04251a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span>Agenda citas solo</li>
+    <li><span class="chk"><svg viewBox="0 0 24 24" fill="none" stroke="#04251a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span>Recordatorios automáticos</li>
+    <li><span class="chk"><svg viewBox="0 0 24 24" fill="none" stroke="#04251a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span>Base de datos de clientes</li>
+  </ul>
+
+  <div class="channels">
+    <span class="chip">WhatsApp</span><span class="chip">Facebook</span><span class="chip">Instagram</span>
+  </div>
+
+  <div class="cta">
+    <div class="cta-big">Nunca más dejes un cliente sin respuesta</div>
+    <div class="cta-small">Responde este estado con <span class="kw">AGENTE</span> y te muestro una demo</div>
+  </div>
+</body>
+</html>
