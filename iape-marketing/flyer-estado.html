@@ -2,98 +2,80 @@
 <html lang="es">
 <head>
 <meta charset="utf-8">
-<title>IAPE Flyer Estado</title>
+<title>IAPE Estado WhatsApp</title>
+<!-- Marca IAPE v2: tinta #101822 · turquesa #20C0D0 · naranja #F08020 (CTA, texto tinta) · Poppins + Inter.
+     Reglas: degradado solo en el isotipo (duotono por familia), nunca en texto; un solo halo turquesa;
+     isotipo = damero (nunca chevron). Oferta por RESULTADO, no por mecánica. -->
 <style>
   :root{
-    --bg1:#06131f; --bg2:#0b2a2a; --green:#25d366; --green2:#1fb85a;
-    --text:#f4f7f6; --muted:#a9bcb8; --card:#0f2230; --bubble-in:#1d2c38; --bubble-out:#005c4b;
+    --tinta:#101822; --turq:#20C0D0; --turq300:#6CDAE5; --naranja:#F08020; --claro:#F4F7F9;
+    --muted:#9FB0BC; --linea:rgba(244,247,249,.10);
   }
   *{box-sizing:border-box;margin:0;padding:0}
   html,body{width:1080px;height:1920px}
   body{
-    font-family:"Inter",sans-serif;color:var(--text);
+    font-family:"Inter",system-ui,sans-serif;color:var(--claro);
     background:
-      radial-gradient(900px 700px at 90% 8%, rgba(37,211,102,.22), transparent 60%),
-      radial-gradient(800px 800px at 0% 100%, rgba(37,211,102,.14), transparent 60%),
-      linear-gradient(170deg,var(--bg1) 0%,var(--bg2) 100%);
-    padding:100px 80px 110px;display:flex;flex-direction:column;overflow:hidden;
+      radial-gradient(760px 620px at 50% 66%, rgba(32,192,208,.20), transparent 70%),
+      var(--tinta);
+    padding:130px 90px 120px;display:flex;flex-direction:column;align-items:center;text-align:center;overflow:hidden;
   }
-  .brand{display:flex;align-items:center;gap:22px}
-  .logo{width:84px;height:84px;border-radius:24px;background:linear-gradient(135deg,var(--green),#0e8f6e);
-    display:grid;place-items:center;font-weight:900;font-size:40px;color:#04251a;letter-spacing:-1px}
-  .brand-name{font-family:"Inter Display","Inter";font-weight:800;font-size:44px;letter-spacing:1px}
-  .brand-name span{color:var(--green)}
-  .brand-sub{font-size:24px;color:var(--muted);font-weight:500;margin-top:2px}
+  .logo svg{height:96px;width:261px;display:block}
 
-  h1{font-family:"Inter Display","Inter";font-weight:900;font-size:90px;line-height:1.02;letter-spacing:-2.5px;margin-top:70px}
-  h1 em{font-style:normal;color:var(--green)}
-  .lead{font-size:36px;line-height:1.35;color:#d6e2df;margin-top:30px;font-weight:500}
-  .lead b{color:var(--text);font-weight:800}
+  h1{font-family:"Poppins";font-weight:800;text-transform:uppercase;font-size:82px;line-height:1.06;letter-spacing:-.5px;margin-top:64px}
+  h1 .n{color:var(--naranja);display:block;margin-top:10px}
 
-  /* chat mock */
-  .phone{margin-top:52px;background:#0b141a;border:2px solid rgba(255,255,255,.08);border-radius:40px;padding:24px 28px 18px;
-    box-shadow:0 30px 80px rgba(0,0,0,.45)}
-  .phone-top{display:flex;align-items:center;gap:18px;padding-bottom:18px;border-bottom:1px solid rgba(255,255,255,.08);margin-bottom:20px}
-  .avatar{width:58px;height:58px;border-radius:50%;background:linear-gradient(135deg,var(--green),#0e8f6e);display:grid;place-items:center;font-weight:900;color:#04251a;font-size:22px}
-  .who{font-weight:700;font-size:28px}
-  .status{font-size:21px;color:var(--green);font-weight:600}
-  .msg{max-width:82%;width:fit-content;padding:14px 22px 12px;border-radius:24px;font-size:29px;line-height:1.3;margin-bottom:14px;position:relative}
-  .in{background:var(--bubble-in);border-top-left-radius:6px}
-  .out{background:var(--bubble-out);margin-left:auto;border-top-right-radius:6px}
-  .time{float:right;font-size:18px;color:rgba(255,255,255,.55);margin:12px 0 0 16px}.msg::after{content:'';display:block;clear:both}
-  .tag{display:inline-block;background:rgba(37,211,102,.16);color:var(--green);font-weight:700;font-size:20px;padding:6px 14px;border-radius:999px;margin-top:10px}
+  .sub{font-size:33px;line-height:1.4;color:#D5DEE5;margin-top:30px;max-width:860px}
+  .sub b{color:var(--claro);font-weight:700}
 
-  ul{list-style:none;margin-top:52px;display:grid;grid-template-columns:1fr 1fr;gap:20px 26px}
-  li{display:flex;gap:18px;align-items:flex-start;font-size:29px;font-weight:600;line-height:1.2}
-  .chk{flex:0 0 42px;height:42px;border-radius:14px;background:var(--green);display:grid;place-items:center}
-  .chk svg{width:26px;height:26px}
+  /* prueba: algo funcionando */
+  .chat{width:100%;margin-top:48px;background:rgba(10,16,23,.75);border:2px solid var(--linea);border-radius:36px;padding:26px 30px 22px;text-align:left}
+  .chat-top{display:flex;align-items:center;gap:16px;padding-bottom:18px;border-bottom:1px solid var(--linea);margin-bottom:20px}
+  .av{width:56px;height:56px;border-radius:50%;background:#0B2A30;border:2px solid var(--turq);display:grid;place-items:center}
+  .av svg{width:30px;height:30px}
+  .who{font-family:"Poppins";font-weight:700;font-size:27px}
+  .st{font-size:21px;color:var(--turq300);font-weight:600}
+  .msg{width:fit-content;max-width:84%;padding:14px 22px 12px;border-radius:24px;font-size:27px;line-height:1.3;margin-bottom:12px}
+  .in{background:#1C2833;border-top-left-radius:6px}
+  .out{background:#0E3B42;border:1px solid rgba(32,192,208,.35);margin-left:auto;border-top-right-radius:6px}
+  .t{float:right;font-size:18px;color:rgba(244,247,249,.5);margin:12px 0 0 16px}
+  .msg::after{content:"";display:block;clear:both}
+  .ok{display:inline-block;margin-top:8px;font-size:20px;font-weight:700;color:var(--turq300)}
 
-  .channels{margin-top:44px;display:flex;gap:16px;justify-content:center}
-  .chip{border:2px solid rgba(255,255,255,.18);border-radius:999px;padding:12px 28px;font-size:26px;font-weight:700;color:#d6e2df}
+  .res{font-family:"Poppins";font-weight:700;font-size:37px;line-height:1.25;margin-top:44px;margin-bottom:44px}
+  .res span{color:var(--turq)}
 
-  .cta{margin-top:auto;background:var(--green);color:#04251a;border-radius:34px;padding:32px 40px;text-align:center}
-  .cta-big{font-family:"Inter Display","Inter";font-weight:900;font-size:44px;letter-spacing:-1px;line-height:1.1}
-  .cta-small{font-size:28px;font-weight:600;margin-top:12px}
-  .kw{background:#04251a;color:var(--green);padding:2px 16px;border-radius:12px}
+  .cta{margin-top:auto;background:var(--naranja);color:var(--tinta);border-radius:999px;padding:30px 64px;
+    font-family:"Poppins";font-weight:800;font-size:40px;letter-spacing:.3px;box-shadow:0 0 70px rgba(240,128,32,.35)}
+  .cta-sub{font-size:27px;color:#D5DEE5;margin-top:18px;font-weight:500}
+  .web{font-size:22px;color:var(--muted);margin-top:22px;letter-spacing:1px}
 </style>
 </head>
 <body>
-  <div class="brand">
-    <div class="logo">IA</div>
-    <div>
-      <div class="brand-name">IAPE <span>OFICIAL</span></div>
-      <div class="brand-sub">Inteligencia Artificial para tu negocio</div>
+  <!-- Lockup oficial: isotipo duotono + wordmark blanco plano (preferencia de Jorge para fondo oscuro sólido) -->
+  <div class="logo">
+    <svg viewBox="0 0 1632 600" role="img" aria-label="IAPE Oficial"><defs><linearGradient id="iapeDuo" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#6CDAE5"/><stop offset="0.5" stop-color="#199FAC"/><stop offset="0.5" stop-color="#F0A360"/><stop offset="1" stop-color="#D3680C"/></linearGradient></defs><path fill="url(#iapeDuo)" d="M0 500 L0 600 L100 600 L100 500 Z M400 200 L300 200 L200 300 L300 300 L300 400 L400 300 Z M0 200 L0 400 L100 400 L100 500 L200 500 L200 600 L400 600 L400 400 L300 500 L300 400 L200 500 L200 400 L100 400 L200 300 L100 300 L200 200 Z M600 0 L500 0 L400 100 L500 100 L500 200 L400 300 L400 400 L600 400 L600 200 L500 200 L600 100 Z M200 0 L200 200 L300 100 L300 200 L400 100 L400 0 Z"/><g transform="translate(700 150.0)"><path fill="#FFFFFF" d="M106.63 1.69V300.00H23.70V1.69Z M336.74 251.34H230.95L214.87 300.00H127.71L236.45 1.69H332.08L440.40 300.00H352.82ZM316.00 187.87 283.84 91.40 252.11 187.87Z M585.46 199.29H544.42V300.00H461.48V1.69H585.46Q621.43 1.69 646.60 14.39Q671.78 27.08 684.47 49.51Q697.17 71.93 697.17 101.13Q697.17 128.21 684.69 150.42Q672.20 172.64 647.03 185.97Q621.85 199.29 585.46 199.29ZM612.54 101.13Q612.54 68.55 577.42 68.55H544.42V133.29H577.42Q612.54 133.29 612.54 101.13Z M807.53 68.12V116.78H902.73V179.83H807.53V233.57H915.43V300.00H724.60V1.69H915.43V68.12Z"/></g></svg>
+  </div>
+
+  <h1>Tu negocio no necesita más horas.<span class="n">Necesita otro sistema.</span></h1>
+
+  <p class="sub">Mientras duermes o atiendes, <b>tus clientes siguen escribiendo.</b><br>La pregunta es quién les responde.</p>
+
+  <div class="chat">
+    <div class="chat-top">
+      <div class="av"><svg viewBox="0 0 600 600"><path fill="#FFFFFF" d="M0 500 L0 600 L100 600 L100 500 Z M400 200 L300 200 L200 300 L300 300 L300 400 L400 300 Z M0 200 L0 400 L100 400 L100 500 L200 500 L200 600 L400 600 L400 400 L300 500 L300 400 L200 500 L200 400 L100 400 L200 300 L100 300 L200 200 Z M600 0 L500 0 L400 100 L500 100 L500 200 L400 300 L400 400 L600 400 L600 200 L500 200 L600 100 Z M200 0 L200 200 L300 100 L300 200 L400 100 L400 0 Z"/></svg></div>
+      <div><div class="who">Tu negocio</div><div class="st">Agente IAPE · en línea</div></div>
     </div>
+    <div class="msg in">Hola, ¿tienen cita para mañana?<span class="t">11:48 p. m.</span></div>
+    <div class="msg out">¡Hola! Tengo libre 10:00 a. m. o 4:30 p. m. ¿Cuál prefieres?<span class="t">11:48 p. m.</span></div>
+    <div class="msg in">10 am, por favor<span class="t">11:49 p. m.</span></div>
+    <div class="msg out">¡Listo! Te espero mañana a las 10:00 a. m.<br><span class="ok">● Cita agendada · recordatorio programado</span><span class="t">11:49 p. m.</span></div>
   </div>
 
-  <h1>¿Cuántos clientes te escribieron hoy y <em>nadie les respondió?</em></h1>
-  <p class="lead">Cada mensaje sin respuesta es una venta que se va a la competencia. <b>Tu Agente de IA atiende por ti, 24/7.</b></p>
+  <p class="res">Ese cliente ya no se fue con la competencia.<br><span>Y tú ni siquiera estabas despierto.</span></p>
 
-  <div class="phone">
-    <div class="phone-top">
-      <div class="avatar">IA</div>
-      <div><div class="who">Tu negocio</div><div class="status">en línea · siempre</div></div>
-    </div>
-    <div class="msg in">Hola, ¿tienen cita para mañana?<span class="time">11:48 p. m.</span></div>
-    <div class="msg out">¡Hola! Tengo libre 10:00 a. m. o 4:30 p. m. ¿Cuál prefieres?<span class="time">11:48 p. m.</span></div>
-    <div class="msg in">10 am 👍<span class="time">11:49 p. m.</span></div>
-    <div class="msg out">¡Listo! Tu cita quedó agendada ✅<br><span class="tag">Cita agendada · Recordatorio programado</span><span class="time">11:49 p. m.</span></div>
-  </div>
-
-  <ul>
-    <li><span class="chk"><svg viewBox="0 0 24 24" fill="none" stroke="#04251a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span>Responde al instante</li>
-    <li><span class="chk"><svg viewBox="0 0 24 24" fill="none" stroke="#04251a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span>Agenda citas solo</li>
-    <li><span class="chk"><svg viewBox="0 0 24 24" fill="none" stroke="#04251a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span>Recordatorios automáticos</li>
-    <li><span class="chk"><svg viewBox="0 0 24 24" fill="none" stroke="#04251a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span>Base de datos de clientes</li>
-  </ul>
-
-  <div class="channels">
-    <span class="chip">WhatsApp</span><span class="chip">Facebook</span><span class="chip">Instagram</span>
-  </div>
-
-  <div class="cta">
-    <div class="cta-big">Nunca más dejes un cliente sin respuesta</div>
-    <div class="cta-small">Responde este estado con <span class="kw">AGENTE</span> y te muestro una demo</div>
-  </div>
+  <div class="cta">RESPONDE «AGENTE»</div>
+  <p class="cta-sub">y te muestro uno funcionando con tu negocio</p>
+  <p class="web">IAPEOFICIAL.COM</p>
 </body>
 </html>
